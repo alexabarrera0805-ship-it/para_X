@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System.love(Xavi);</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="heart-background" id="heartContainer"></div>
+
+    <div id="pantalla-sobre" class="screen">
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+                <div class="heart-btn" onclick="abrirSobre()">
+                    <span class="heart-icon">❤️</span>
+                    <span class="heart-text">toca el corazón</span>
+                </div>
+            </div>
+            <p class="instruction-text">> esperando interacción de xavi...</p>
+        </div>
+    </div>
+
+    <div id="pantalla-carta" class="screen hidden">
+        <div class="glass-card letter-card">
+            <h1 class="target-name">para xavi</h1>
+            <div class="love-content">
+                <p>
+                    <span class="keyword">public class</span> <span class="class-name">AmorEterno</span> { <br>
+                    &nbsp;&nbsp;<span class="comment">// Hoy quiero recordarte lo mucho que te amo.</span><br>
+                    &nbsp;&nbsp;Desde que estás en mi vida, todo ha cambiado para mejor. 
+                    Me encanta cómo me haces reír, cómo me apoyas y cómo me haces sentir amada. <br><br>
+                    &nbsp;&nbsp;Eres mi mejor amigo y mi gran amor. Gracias por ser una parte tan importante de mi vida. <br><br>
+                    &nbsp;&nbsp;<span class="string">"¡Eres lo mejor que me ha pasado!"</span><br>
+                    }
+                </p>
+            </div>
+            <button onclick="irAlFinal()" class="btn-main">toca para salir</button>
+        </div>
+    </div>
+
+    <div id="pantalla-final" class="screen hidden">
+        <div class="glass-card final-box">
+            <h1 class="final-text">te amo infinitamente</h1>
+            <div class="code-stats">
+                <p>> Status: Connected</p>
+                <p>> Love_Buffer: Overflow</p>
+            </div>
+            <p class="comment">// Fin del programa con éxito</p>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('heartContainer');
+
+        function crearCorazones(cantidad) {
+            for (let i = 0; i < cantidad; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.opacity = Math.random();
+                container.appendChild(heart);
+            }
+        }
+
+        crearCorazones(15);
+
+        function abrirSobre() {
+            const envelope = document.querySelector('.envelope');
+            envelope.classList.add('open');
+            setTimeout(() => {
+                document.getElementById('pantalla-sobre').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('pantalla-sobre').classList.add('hidden');
+                    document.getElementById('pantalla-carta').classList.remove('hidden');
+                }, 500);
+            }, 1000);
+        }
+
+        function irAlFinal() {
+            document.getElementById('pantalla-carta').classList.add('hidden');
+            document.getElementById('pantalla-final').classList.remove('hidden');
+            crearCorazones(60); // Explosión masiva
+        }
+    </script>
+</body>
+</html>

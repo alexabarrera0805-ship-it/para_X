@@ -1,0 +1,162 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: radial-gradient(circle, #1a0000 0%, #000000 100%);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease;
+}
+
+.hidden { display: none !important; }
+
+/* --- SOBRE DE CARTA --- */
+.envelope-wrapper { text-align: center; }
+
+.envelope {
+    position: relative;
+    width: 250px;
+    height: 180px;
+    background: #c0392b;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 0; height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-top: 100px solid #e74c3c;
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 3;
+}
+
+.envelope-body {
+    position: absolute;
+    width: 100%; height: 100%;
+    background: #c0392b;
+    border-radius: 0 0 10px 10px;
+    z-index: 1;
+}
+
+/* Corazón del sobre */
+.heart-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -10%);
+    z-index: 4;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.heart-icon {
+    font-size: 3rem;
+    display: block;
+    animation: pulse 1s infinite;
+}
+
+.heart-text {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    color: #fff;
+    white-space: nowrap;
+}
+
+/* Animación de apertura */
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+/* --- ESTILO DE LA CARTA --- */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 77, 77, 0.4);
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 0 40px rgba(231, 76, 60, 0.2);
+}
+
+.target-name { font-family: 'Fira Code', monospace; color: #ff4d4d; margin-bottom: 20px; text-align: center; }
+
+.love-content {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #eee;
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.keyword { color: #c678dd; }
+.class-name { color: #e5c07b; }
+.comment { color: #7f8c8d; font-style: italic; }
+.string { color: #98c379; }
+
+/* --- PANTALLA FINAL --- */
+.final-text {
+    font-family: 'Fira Code', monospace;
+    font-size: 2rem;
+    color: #ff4d4d;
+    text-shadow: 0 0 15px #ff4d4d;
+    margin-bottom: 10px;
+}
+
+.code-stats { font-family: 'Fira Code', monospace; color: #98c379; font-size: 0.8rem; margin: 15px 0; }
+
+/* Botón Estilizado */
+.btn-main {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+    font-family: 'Fira Code', monospace;
+    text-transform: lowercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-main:hover { background: #ff4d4d; color: #000; }
+
+/* Corazones Flotantes */
+.floating-heart {
+    position: absolute;
+    bottom: -10%;
+    animation: floatUp linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.instruction-text { margin-top: 20px; font-family: 'Fira Code', monospace; font-size: 0.8rem; color: #5c6370; }
